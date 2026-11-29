@@ -1,181 +1,462 @@
 /* =========================================================
-   GLOBAL THEME
+   REPFORGE AI - PREMIUM FITNESS TECHNOLOGY THEME
+   Tagline: Forge Better Form. Build Stronger Results.
+   
+   Refined Color Palette:
+     Background:           #080A0F (Deep Obsidian Noir)
+     Secondary Background: #0E1219 (Deep Slate Charcoal)
+     Cards / Containers:   #151B24 (Sleek Titanium Navy Card)
+     Accent:               #B4F53C (Vibrant Volt / Hyper-Lime)
+     Accent Hover:         #C6FB55
+     Primary Text:         #FFFFFF (Crisp High-Contrast White)
+     Secondary Text:       #CBD5E1 (Light Slate Silver - High Legibility)
+     Muted Labels:         #94A3B8 (Refined Micro-Label Gray)
+     Borders:              #232D3D / rgba(255, 255, 255, 0.08)
 ========================================================= */
 
+/* Root & Global Reset */
+:root {
+  --primary-color: #B4F53C;
+  --background-color: #080A0F;
+  --secondary-background-color: #0E1219;
+  --text-color: #FFFFFF;
+  --font: 'AdobeClean', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Base Streamlit App */
 .stApp {
-  background-color: #0A0D14;
-  color: #fff;
+  background-color: #080A0F !important;
+  color: #FFFFFF !important;
+  font-family: 'AdobeClean', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
 }
 
+/* Header & Toolbar */
+[data-testid="stHeader"] {
+  background-color: rgba(8, 10, 15, 0.85) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+footer {
+  visibility: hidden !important;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-  background-color: #111520;
+  background-color: #0E1219 !important;
+  border-right: 1px solid #1C2330 !important;
 }
 
-/* =========================================================
-   TYPOGRAPHY (SCOPED – safer)
-========================================================= */
+[data-testid="stSidebar"] > div:first-child {
+  background-color: #0E1219 !important;
+  padding-top: 1.5rem !important;
+}
 
+[data-testid="stSidebar"] hr {
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin: 1.25rem 0 !important;
+}
+
+/* Typography Hierarchy */
 .block-container,
 .block-container * {
-  font-family: 'AdobeClean', sans-serif !important;
+  font-family: 'AdobeClean', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+p, span, label, li {
+  color: #CBD5E1;
+}
+
+.stCaption, [data-testid="stCaptionContainer"] p {
+  color: #94A3B8 !important;
+  font-size: 0.85rem !important;
+}
+
+/* Layout container sizing & spacing */
+.block-container {
+  padding: 40px 2.5rem !important;
+  max-width: 820px !important;
+}
+
+/* Dividers */
+hr {
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin: 1.75rem 0 !important;
 }
 
 /* =========================================================
-   LAYOUT
+   METRIC CARDS (SESSION PROGRESS & TELEMETRY)
 ========================================================= */
 
-.block-container {
-  padding: 50px 3rem !important;
-  max-width: 750px !important;
+[data-testid="stMetric"] {
+  background: linear-gradient(145deg, #171E29 0%, #11151F 100%) !important;
+  border: 1px solid #232D3D !important;
+  padding: 1.15rem 1.25rem !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-testid="stMetric"]:hover {
+  border-color: rgba(180, 245, 60, 0.4) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-testid="stMetricLabel"] {
+  color: #94A3B8 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  opacity: 1 !important;
+  margin-bottom: 0.4rem !important;
+}
+
+[data-testid="stMetricValue"] {
+  color: #FFFFFF !important;
+  font-size: 1.7rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+[data-testid="stMetricDelta"] {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
 }
 
 /* =========================================================
-   BUTTONS
+   BUTTONS (START WORKOUT, END WORKOUT, SUBMIT)
 ========================================================= */
 
 button,
 .stButton button,
 .stDownloadButton button,
 .MuiBox-root button {
-  background-color: #181D2A !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border: 1px solid #252F40 !important;
+  background-color: #151B24 !important;
+  color: #FFFFFF !important;
+  padding: 0.65rem 1.25rem !important;
+}
+
+button:hover,
+.stButton button:hover {
+  border-color: #B4F53C !important;
+  background-color: #1B2230 !important;
+  color: #B4F53C !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(180, 245, 60, 0.2) !important;
+}
+
+/* --- PRIMARY START WORKOUT BUTTON (HIGH CONTRAST BLACK ON VOLT LIME) --- */
+div.st-key-start_session_button button,
+div[data-testid="stFormSubmitButton"] button {
+  background: #B4F53C !important;
+  border: 1px solid #B4F53C !important;
+  box-shadow: 0 0 20px rgba(180, 245, 60, 0.35) !important;
+}
+
+div.st-key-start_session_button button:hover,
+div[data-testid="stFormSubmitButton"] button:hover {
+  background: #C6FB55 !important;
+  border-color: #C6FB55 !important;
+  box-shadow: 0 0 28px rgba(180, 245, 60, 0.55) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Ensure ALL text & icons inside Start Workout are crisp jet black */
+div.st-key-start_session_button button *,
+div.st-key-start_session_button button p,
+div.st-key-start_session_button button span,
+div.st-key-start_session_button button div,
+div[data-testid="stFormSubmitButton"] button *,
+div[data-testid="stFormSubmitButton"] button p,
+div[data-testid="stFormSubmitButton"] button span {
+  color: #06080C !important;
+  -webkit-text-fill-color: #06080C !important;
+  font-weight: 800 !important;
+  font-size: 1.02rem !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* --- END WORKOUT BUTTON (DARK SLATE WITH RED ACCENT) --- */
+div.st-key-end_session_button button {
+  background: #171E29 !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+}
+
+div.st-key-end_session_button button *,
+div.st-key-end_session_button button p,
+div.st-key-end_session_button button span {
+  color: #FCA5A5 !important;
+  -webkit-text-fill-color: #FCA5A5 !important;
+  font-weight: 700 !important;
+}
+
+div.st-key-end_session_button button:hover {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.35) !important;
+}
+
+div.st-key-end_session_button button:hover * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 /* =========================================================
-   INPUTS & TEXT ELEMENTS
+   INPUTS & SELECTBOXES
 ========================================================= */
 
 input,
-textarea,
-p,
-li,
-code,
+textarea {
+  background-color: #121720 !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
+  padding: 0.65rem 0.9rem !important;
+  transition: all 0.2s ease !important;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #B4F53C !important;
+  box-shadow: 0 0 0 1px #B4F53C, 0 0 14px rgba(180, 245, 60, 0.25) !important;
+  outline: none !important;
+}
+
+/* Number input controls */
+[data-testid="stNumberInputContainer"] {
+  background-color: #121720 !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  transition: border-color 0.2s ease !important;
+}
+
+[data-testid="stNumberInputContainer"]:focus-within {
+  border-color: #B4F53C !important;
+  box-shadow: 0 0 0 1px #B4F53C, 0 0 12px rgba(180, 245, 60, 0.25) !important;
+}
+
+[data-testid="stNumberInputContainer"] input {
+  background: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+[data-testid="stNumberInputStepDown"],
+[data-testid="stNumberInputStepUp"] {
+  background-color: #171E29 !important;
+  border-color: #232D3D !important;
+  color: #94A3B8 !important;
+  border-radius: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-testid="stNumberInputStepDown"]:hover,
+[data-testid="stNumberInputStepUp"]:hover {
+  background-color: #222B3A !important;
+  color: #B4F53C !important;
+}
+
+/* Selectbox Dropdown */
 [data-testid="stSelectbox"] > div > div,
-[data-baseweb="select"] > div,
+[data-baseweb="select"] > div {
+  background-color: #121720 !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-baseweb="select"] > div:hover {
+  border-color: #38465B !important;
+}
+
+[data-baseweb="select"] > div:focus-within {
+  border-color: #B4F53C !important;
+  box-shadow: 0 0 0 1px #B4F53C, 0 0 12px rgba(180, 245, 60, 0.25) !important;
+}
+
+/* Dropdown Menu Popup */
 [data-baseweb="popover"] ul,
-[data-baseweb="menu"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
-}
-
-/* =========================================================
-   METRICS
-========================================================= */
-
-[data-testid="stMetric"] {
-  background-color: #181D2A;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 1rem 1.2rem;
-  border-radius: 0;
-}
-
-[data-testid="stMetric"] div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-[data-testid="stMetricValue"] {
-  font-size: 1.5rem !important;
-  font-weight: 400 !important;
-}
-
-[data-testid="stMetricLabel"] {
-  font-size: 15px !important;
-  opacity: 0.6;
-}
-
-[data-testid="stMetric"] div label p {
-  font-size: 16px !important;
-}
-
-/* =========================================================
-   CONTAINERS / CARDS
-========================================================= */
-
-.stContainer,
-.stExpander,
-.stTabs,
-.stColumns,
-.stPopover,
-.stAlertContainer,
-.stStatusContainer,
-.stMetric,
-.stTable,
-.stDataFrame,
-.stForm,
-.stSelectbox,
-[data-baseweb="select"] > div,
-[data-testid="stForm"],
-[data-testid="stMetric"],
-[data-testid="stNumberInputContainer"],
-[data-testid="stDataFrameColumnMenu"],
-[data-testid="stHeadingWithActionElements"],
-[data-testid="stCaptionContainer"] p,
-[data-testid="stAlertContentInfo"] p,
-[data-testid="stSidebarNavLink"],
-[data-testid="stMarkdownContainer"] h3,
-[data-baseweb="popover"],
 [data-baseweb="menu"],
-div[role="menu"],
-div[role="menuitem"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+div[role="listbox"] {
+  background-color: #121720 !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7) !important;
+  padding: 6px !important;
+}
+
+li[role="option"] {
+  background-color: transparent !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  margin-bottom: 2px !important;
+  transition: background-color 0.15s ease !important;
+}
+
+li[role="option"]:hover,
+li[aria-selected="true"] {
+  background-color: #1E2635 !important;
+  color: #B4F53C !important;
 }
 
 /* =========================================================
-   DATAFRAME FIX
+   EXPANDER
+========================================================= */
+
+.stExpander {
+  background-color: #151B24 !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  margin-bottom: 1rem !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.stExpander:hover {
+  border-color: #313D50 !important;
+}
+
+.stExpander summary {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  padding: 0.85rem 1.15rem !important;
+}
+
+.stExpander summary:hover {
+  color: #B4F53C !important;
+}
+
+.stExpander [data-testid="stExpanderDetails"] {
+  padding: 1.15rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background-color: #11151F !important;
+}
+
+/* =========================================================
+   ALERTS / FEEDBACK BANNERS
+========================================================= */
+
+.stAlert, [data-testid="stAlert"] {
+  background-color: #151B24 !important;
+  border-radius: 12px !important;
+  border: 1px solid #232D3D !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Success Alert (Counted Reps / Coach Advice) */
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+div[data-baseweb="notification"]:has([aria-label="success"]) {
+  border-left: 4px solid #B4F53C !important;
+  background: linear-gradient(90deg, rgba(180, 245, 60, 0.12) 0%, #151B24 100%) !important;
+  border-top: 1px solid rgba(180, 245, 60, 0.25) !important;
+  border-right: 1px solid #232D3D !important;
+  border-bottom: 1px solid #232D3D !important;
+}
+
+/* Error Alert (Uncounted Reps) */
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]),
+div[data-baseweb="notification"]:has([aria-label="danger"]) {
+  border-left: 4px solid #FF5C5C !important;
+  background: linear-gradient(90deg, rgba(255, 92, 92, 0.12) 0%, #151B24 100%) !important;
+  border-top: 1px solid rgba(255, 92, 92, 0.25) !important;
+  border-right: 1px solid #232D3D !important;
+  border-bottom: 1px solid #232D3D !important;
+}
+
+/* Warning Alert (Form Alerts) */
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+div[data-baseweb="notification"]:has([aria-label="warning"]) {
+  border-left: 4px solid #F59E0B !important;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, #151B24 100%) !important;
+  border-top: 1px solid rgba(245, 158, 11, 0.25) !important;
+  border-right: 1px solid #232D3D !important;
+  border-bottom: 1px solid #232D3D !important;
+}
+
+/* Info Alert */
+[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
+div[data-baseweb="notification"]:has([aria-label="info"]) {
+  border-left: 4px solid #38BDF8 !important;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, #151B24 100%) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border-right: 1px solid #232D3D !important;
+  border-bottom: 1px solid #232D3D !important;
+}
+
+/* =========================================================
+   LOGIN FORM & CONTAINERS
+========================================================= */
+
+.stForm, [data-testid="stForm"] {
+  background: linear-gradient(160deg, #161D27 0%, #10141D 100%) !important;
+  border: 1px solid #232D3D !important;
+  border-radius: 14px !important;
+  padding: 2rem !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* =========================================================
+   TABLES & DATAFRAMES
 ========================================================= */
 
 .stDataFrame,
-.stDataFrame div,
-.stDataFrameGlideDataEditor {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+[data-testid="stDataFrame"] {
+  border: 1px solid #232D3D !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background-color: #151B24 !important;
 }
 
 /* =========================================================
-   INTERACTIVE ELEMENTS
+   WEBRTC CAMERA STREAMER CONTAINER
 ========================================================= */
 
-.stTextInput,
-.stTextArea,
-.stNumberInput,
-.stSlider,
-.stMultiselect,
-.stRadio,
-.stCheckbox,
-.stToggle,
-.stFileUploader,
-.stColorPicker,
-.stDateInput,
-.stTimeInput,
-.stCameraInput,
-[data-testid="stTextInput"] > div,
-[data-testid="stButton"] button,
-[data-testid="stBaseButton-secondaryFormSubmit"],
-[data-testid="stStatusWidget"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+iframe[src*="webrtc"],
+div[data-testid="stStreamlitWebRtc"] {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid #263244 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55) !important;
+  background-color: #0E1219 !important;
 }
 
 /* =========================================================
-   MARKDOWN
+   CUSTOM SCROLLBARS
 ========================================================= */
 
-[data-testid="stMarkdownContainer"] strong {
-  font-family: 'AdobeClean', sans-serif !important;
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
 
-/* =========================================================
-   FORM
-========================================================= */
+::-webkit-scrollbar-track {
+  background: #080A0F;
+}
 
-.stForm {
-  margin-top: 2rem !important;
-  padding: 1.5rem 1rem !important;
-  background-color: #181D2A !important;
-  color: #fff;
+::-webkit-scrollbar-thumb {
+  background: #232D3D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #313D50;
 }

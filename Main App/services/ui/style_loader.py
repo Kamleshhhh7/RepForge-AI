@@ -34,6 +34,9 @@ def inject_local_font(font_path, font_name):
 
 def inject_webrtc_styles():
     font_path = os.path.join(os.getcwd(), "static", "AdobeClean.otf")
+    if not os.path.exists(font_path):
+        app_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        font_path = os.path.join(app_dir, "static", "AdobeClean.otf")
     
     if not os.path.exists(font_path):
         return
@@ -41,7 +44,7 @@ def inject_webrtc_styles():
     with open(font_path, "rb") as font_file:
         encoded_font = base64.b64encode(font_file.read()).decode()
 
-    components.html(
+    st.html(
         f"""
         <script>
         (function patchWebRTCStyles() {{
@@ -63,9 +66,20 @@ def inject_webrtc_styles():
                         .MuiButton-root,
                         .MuiButton-contained,
                         .MuiButton-text {{
-                            border-radius: 0 !important;
-                            font-family: 'AdobeClean', sans-serif !important;
-                            letter-spacing: 0.05em !important;
+                            border-radius: 10px !important;
+                            font-family: 'AdobeClean', -apple-system, BlinkMacSystemFont, sans-serif !important;
+                            letter-spacing: 0.03em !important;
+                            font-weight: 600 !important;
+                            transition: all 0.2s ease !important;
+                        }}
+                        .MuiButton-containedPrimary {{
+                            background-color: #B7F34A !important;
+                            color: #090B0F !important;
+                            box-shadow: 0 0 16px rgba(183, 243, 74, 0.3) !important;
+                        }}
+                        .MuiButton-containedPrimary:hover {{
+                            background-color: #C4F762 !important;
+                            box-shadow: 0 0 24px rgba(183, 243, 74, 0.5) !important;
                         }}
                     `;
                     doc.head.appendChild(style);
@@ -91,6 +105,5 @@ def inject_webrtc_styles():
             findAndPatch();
         }})();
         </script>
-        """,
-        height=0,
+        """
     )

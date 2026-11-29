@@ -7,15 +7,15 @@ class LLMCoach:
         self.history = []
         self.system_prompt = PROMPT
 
-    def give_feedback(self, event, issue):
+    def give_feedback(self, event, details_or_issue):
         prompt = f"Event: {event}"
 
-        if issue:
-            prompt += f" Form Issue: {issue}"
+        if details_or_issue:
+            prompt += f" Details: {details_or_issue}"
 
         messages = [
             {"role": "system", "content": self.system_prompt},
-            *self.history[-10:],
+            *self.history[-8:],
             {"role": "user", "content": prompt}
         ]
 
@@ -23,6 +23,7 @@ class LLMCoach:
             model="llama-3.3-70b-versatile",
             messages=messages,
             temperature=0.4,
+            max_tokens=60
         )
 
         text = response.choices[0].message.content.strip()

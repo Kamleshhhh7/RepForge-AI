@@ -4,18 +4,22 @@ import streamlit as st
 def initial_session_defaults():
     defaults = {
         "reps": 0,
+        "invalid_reps": 0,
+        "form_accuracy": 100,
         "target_sets": 0,
         "reps_per_set": 0,
         "sets_completed": 0,
         "current_set_reps": 0,
-        "workout_complete": False,
+        "workout_completed": False,
         "last_notified_sets_completed": 0,
         "last_notified_workout_complete": False,
         "last_saved_sets_completed": 0,
+        "last_handled_rep_count": 0,
+        "last_handled_invalid_count": 0,
         "set_cycle_started_at": 0.0,
         "last_exercise_type": "Squats",
 
-        # Workout plan (set before starting)
+        # Workout plan
         "workout_started": False,
         "plan_exercise": "Squats",
         "plan_sets": 3,
@@ -28,7 +32,7 @@ def initial_session_defaults():
         "front_knee_angle": 0,
         "torso_angle": 0,
 
-        # Status fields
+        # Status & Feedback fields
         "depth_status": "N/A",
         "body_alignment": "N/A",
         "hip_status": "N/A",
@@ -37,6 +41,13 @@ def initial_session_defaults():
         "extension_status": "N/A",
         "back_arch_status": "N/A",
         "balance_status": "N/A",
+        "live_form_status": "Good Form",
+        "warning_reason": None,
+        "last_rep_counted": None,
+        "last_rep_reason": "Ready to start",
+        "rep_progress_pct": 0,
+        "rep_log": [],
+        "groq_api_key": "",
     }
 
     for key, value in defaults.items():

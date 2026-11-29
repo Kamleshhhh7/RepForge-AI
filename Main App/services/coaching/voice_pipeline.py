@@ -3,92 +3,124 @@ import streamlit as st
 
 
 class VoicePipeline:
-    def __init__(self, llm, tts):
+    def __init__(self, llm=None, tts=None):
         self.llm = llm
         self.tts = tts
         self.last_spoken_at = 0
+        self.min_cooldown = 4.0  # seconds between routine cues
 
-    def _find_form_issue(self, exercise, metrics):
+    def _get_fallback_cue(self, event, issue_or_details):
+        if event == "workout_started":
+            return "Workout started! Get into position and let's go."
+        elif event == "set_completed":
+            return "Set completed! Great work. Take a quick breath."
+        elif event == "workout_completed":
+            return "Workout complete! Fantastic effort today."
+        elif event == "no_pose_detected":
+            return "Step back so your full body is in the camera view."
+        elif event == "rep_rejected":
+            if issue_or_details:
+                return f"{issue_or_details}"
+            return "Rep not counted. Check your form and full range of motion."
+        elif event == "rep_counted":
+            return "Good rep! Keep that tempo going."
+        elif event == "ongoing_form_check":
+            if issue_or_details:
+                return f"Form alert: {issue_or_details}"
+            return "Keep your core tight and maintain good form."
+        return issue_or_details or "Keep pushing!"
+
+    def _find_form_issue(self, exercise, metrics=None):
+        metrics = metrics or {}
         if "issue" in metrics:
             return metrics["issue"]
+        if "warning_reason" in metrics and metrics["warning_reason"]:
+            return metrics["warning_reason"]
 
         if exercise == "Squats":
             depth = metrics.get("depth_status", "")
             back_angle = metrics.get("back_angle", 180)
-            
-            if depth == "TOO HIGH":
-                return "The user's squat is not deep enough — knees are not bending sufficiently."
-
-            if isinstance(back_angle, (int, float)) and back_angle < 130:
-                return "The user is leaning too far forward during the squat."
+            if depth == "DESCENDING (GO LOWER)":
+                return "Squat lower until your hips break parallel."
+            if isinstance(back_angle, (int, float)) and back_angle < 125:
+                return "Torso leaning too far forward. Chest up!"
 
         elif exercise == "Push-ups":
-            alignment = metrics.get("body_alignment", "")
             hip_status = metrics.get("hip_status", "")
-            
-            if alignment == "Poor Form":
-                return "The user's body is not straight during the push-up."
-
             if hip_status == "SAGGING":
-                return "The user's hips are sagging down during the push-up."
-
-            if hip_status == "PIKED UP":
-                return "The user's hips are too high — lower them to form a straight line."
+                return "Hips are sagging down. Engage your abs!"
+            elif hip_status == "PIKED UP":
+                return "Hips are too high. Lower into a straight plank."
 
         elif exercise == "Biceps Curls (Dumbbell)":
             swing = metrics.get("swing_status", "")
             shoulder = metrics.get("shoulder_status", "")
-            
             if swing == "SWINGING":
-                return "The user is swinging their torso during the curl — keep the body still."
-
-            if shoulder == "ELBOW DRIFTING":
-                return "The user's elbow is drifting away from their side during the curl."
+                return "Don't swing your torso. Isolate your biceps!"
+            elif shoulder == "ELBOW DRIFTING":
+                return "Keep your elbows pinned to your sides."
 
         elif exercise == "Shoulder Press":
             back_arch = metrics.get("back_arch_status", "")
-            extension = metrics.get("extension_status", "")
-            
             if back_arch == "Excessive Arch":
-                return "The user is arching their lower back excessively during the press."
-
-            if back_arch == "Slight Arch":
-                return "Slight back arch detected — encourage the user to brace their core."
+                return "Brace your core to prevent lower back arching."
 
         elif exercise == "Lunges":
             balance = metrics.get("balance_status", "")
-            
             if balance == "OFF BALANCE":
-                return "The user is losing balance during the lunge — feet should be hip-width apart."
+                return "Keep your feet hip-width for balance."
 
         return None
 
-    def process_event(self, event, exercise, metrics):
-        issue = self._find_form_issue(exercise, metrics)
-
+    def process_event(self, event, exercise, metrics=None):
+        metrics = metrics or {}
         now = time.time()
+        
+        # Determine details or issue
+        details = None
+        if event == "rep_rejected":
+            details = metrics.get("reason") or metrics.get("last_rep_reason") or "Incomplete range of motion"
+        elif event == "rep_counted":
+            details = metrics.get("reason") or metrics.get("last_rep_reason") or "Good repetition"
+        else:
+            details = self._find_form_issue(exercise, metrics)
 
-        is_major_issue = event in ["workout_started", "set_completed", "workout_completed"]
+        is_priority_event = event in ["workout_started", "set_completed", "workout_completed", "rep_rejected"]
 
-        if not is_major_issue:
-            if not issue:
+        if not is_priority_event:
+            if not details:
                 return None
-            
-            if now - self.last_spoken_at < 5:
+            if now - self.last_spoken_at < self.min_cooldown:
                 return None
-            
-        text = self.llm.give_feedback(event, issue)
-        voice = self.tts.speak(text)
+        else:
+            # Short cooldown even for priority events to prevent audio overlap
+            if now - self.last_spoken_at < 2.0:
+                return None
+
+        # Generate text via LLM or fallback
+        text = None
+        if self.llm is not None and hasattr(self.llm, "give_feedback"):
+            try:
+                text = self.llm.give_feedback(event, details)
+            except Exception:
+                text = None
+
+        if not text:
+            text = self._get_fallback_cue(event, details)
+
+        voice = None
+        if self.tts is not None and hasattr(self.tts, "speak"):
+            try:
+                voice = self.tts.speak(text)
+            except Exception:
+                voice = None
 
         self.last_spoken_at = now
-
         return voice, text
-    
+
 
 def autoplay_audio(audio_bytes):
     if not audio_bytes:
         return
-    
     st.markdown("<style>[data-testid='stAudio'] {display: none;}</style>", unsafe_allow_html=True)
-    
     st.audio(audio_bytes, format="audio/mp3", autoplay=True)

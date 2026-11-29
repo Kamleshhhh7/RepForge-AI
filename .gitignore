@@ -9,9 +9,14 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+.vscode/
 
 # Database
 Main App/data.db
 
 # Logs
 *.log
+
+# Streamlit secrets & local config
+.streamlit/secrets.toml
+**/secrets.toml
