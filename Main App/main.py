@@ -489,6 +489,27 @@ def main():
             st.info("No lifetime workout history found yet. Complete a workout set to record your stats!")
 
 
+from http.server import BaseHTTPRequestHandler
+
+
+class handler(BaseHTTPRequestHandler):
+    """Top-level HTTP entrypoint for serverless platforms (e.g. Vercel)."""
+
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html; charset=utf-8")
+        self.end_headers()
+        body = (
+            "<!DOCTYPE html><html><head><title>RepForge AI</title></head>"
+            "<body style='background:#080A0F;color:#FFFFFF;font-family:sans-serif;text-align:center;padding:48px;'>"
+            "<h1 style='color:#B4F53C;'>RepForge AI</h1>"
+            "<p>Forge Better Form. Build Stronger Results.</p>"
+            "<p style='color:#94A3B8;'>Run with: <code>streamlit run \"Main App/main.py\"</code></p>"
+            "</body></html>"
+        )
+        self.wfile.write(body.encode("utf-8"))
+
+
 if __name__ == "__main__":
     main()
     
